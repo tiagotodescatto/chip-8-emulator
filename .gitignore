@@ -1,0 +1,26 @@
+# CMake build folder
+build/
+cmake-build-*/
+
+# Dependencies installed by FetchContent
+_deps/
+
+# Executables and compiled objects
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.dll
+
+# Clangd and VSCode files
+.cache/
+.vscode/
+.clangd/
+compile_commands.json
+
+# Temp files
+.DS_Store
+Thumbs.db
