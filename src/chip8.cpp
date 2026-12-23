@@ -1,7 +1,6 @@
 #include "chip8.hpp"
 #include <chrono>
 #include <cstdint>
-#include <cstring>
 #include <iostream>
 #include <fstream>
 #include <random>
