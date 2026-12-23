@@ -26,19 +26,26 @@ class Chip8{
     public:
         Chip8();
         void LoadROM(char const* filnename);
+        void Cycle();
+        void UpdateTimers();
+        void SetKey(uint8_t key, bool pressed);
+        const uint32_t* GetVideo() const { return video; }
+        uint8_t GetSoundTimer() const { return soundTimer; }
+        uint16_t getOpcode() const { return opcode; }
+        uint16_t getPC() const { return pc; }
 
     private:
         uint8_t registers[16]{}; // the 16 8-bit registers
         uint8_t memory[4096]{}; // the 4096 bytes of memory
         uint16_t index{}; // the 16-bit index register
         uint16_t pc{}; // the 16 pc's that can be 
-        uint16_t stack{}; // the 16-bit stack
+        uint16_t stack[16]{}; // the 16-bit stack
         uint8_t sp{}; // the 8-bit stack pointer
         uint8_t delayTimer{}; // the 8-bit timer
         uint8_t soundTimer{}; // the 8-bit sound timer
         uint8_t keypad[16]{}; // the 16 keypads
         uint32_t video[64 * 32]{}; // the 64x32 screen
-        uint16_t opcode; // the operations' code
+        uint16_t opcode{}; // the operations' code
 
         std::default_random_engine randGen;
         std::uniform_int_distribution<int> randByte;
