@@ -51,3 +51,5 @@ Tested on Windows only!!!
 - [Cowgod's CHIP-8 Technical Reference](http://devernay.free.fr/hacks/chip8/C8TECH10.HTM), the best single source for the instruction set
 - [raylib](https://www.raylib.com) for the window, input, and drawing
 - [raygui](https://github.com/raysan5/raygui) for the menu widgets
+
+## Neither AI was used in this project.
