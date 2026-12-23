@@ -2,6 +2,7 @@
 #include <chrono>
 #include <cstdint>
 #include <cstring>
+#include <iostream>
 #include <fstream>
 #include <random>
 
@@ -51,13 +52,16 @@ void Chip8::LoadROM(const char* filename){
     std::ifstream file(filename, std::ios::binary | std::ios::ate);
 
     if (!file.is_open()){
+        std::cerr << "Error: failed to load file: " << filename << "\n";
         return;
     }
 
     std::streampos size = file.tellg();
+    std::cerr << "ROM with " << size << " bytes\n";
 
     const std::streampos maxSize = sizeof(memory) - START_ADDRESS;
-    if (size > maxSize){
+    if (size <= 0 || size > maxSize){
+        std::cerr << "Error: ROM is empty or too big\n";
         return;
     }
 
