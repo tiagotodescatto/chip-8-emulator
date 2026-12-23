@@ -17,10 +17,10 @@ add_executable(chip8_test src/main.cpp src/chip8.cpp)
 target_include_directories(chip8_test PRIVATE src)
 target_link_libraries(chip8_test PRIVATE raylib)
 
-if(EXISTS ${CMAKE_SOURCE_DIR}/roms)
+if(EXISTS ${CMAKE_SOURCE_DIR}/src/roms)
     add_custom_command(TARGET chip8_test POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
-                ${CMAKE_SOURCE_DIR}/roms
+                ${CMAKE_SOURCE_DIR}/src/roms
                 $<TARGET_FILE_DIR:chip8_test>/roms
     )
 endif()
