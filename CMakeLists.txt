@@ -11,10 +11,23 @@ FetchContent_Declare(
     GIT_TAG 5.5
     GIT_SHALLOW TRUE
 )
-FetchContent_MakeAvailable(raylib)
+
+FetchContent_Declare(
+    raygui
+    GIT_REPOSITORY https://github.com/raysan5/raygui.git
+    GIT_TAG 4.0
+    GIT_SHALLOW TRUE
+)
+FetchContent_MakeAvailable(raylib raygui)
 
 add_executable(chip8_test src/main.cpp src/chip8.cpp)
-target_include_directories(chip8_test PRIVATE src)
+
+target_include_directories(chip8_test PRIVATE 
+    src
+    ${raygui_SOURCE_DIR}/src
+    ${raygui_SOURCE_DIR}/styles/dark
+)
+
 target_link_libraries(chip8_test PRIVATE raylib)
 
 if(EXISTS ${CMAKE_SOURCE_DIR}/src/roms)
